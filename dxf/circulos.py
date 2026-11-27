@@ -1,8 +1,8 @@
-"""Genera un DXF: circulo principal con 3 circulos inscritos (D35, D25, D15)
+"""Genera un DXF: circulo principal con 3 circulos inscritos (D35, D28, D21)
 cuyos centros estan a la misma distancia del centro del circulo principal."""
 import math
 
-DIAMETROS = [35.0, 25.0, 15.0]   # mm
+DIAMETROS = [35.0, 28.0, 21.0]   # mm
 ANGULOS = [120.0, 0.0, 240.0]    # grados (como en el boceto)
 R_CENTROS = 75.0                 # mm, distancia centro principal -> centros
 
