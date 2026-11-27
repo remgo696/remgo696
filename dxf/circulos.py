@@ -4,10 +4,10 @@ import math
 
 DIAMETROS = [35.0, 25.0, 15.0]   # mm
 ANGULOS = [120.0, 0.0, 240.0]    # grados (como en el boceto)
-R_CENTROS = 20.0                 # mm, distancia centro principal -> centros
-MARGEN = 5.0                     # mm, pared minima entre circulo grande y borde
+R_CENTROS = 75.0                 # mm, distancia centro principal -> centros
 
-R_MAIN = R_CENTROS + max(DIAMETROS) / 2 + MARGEN  # 42.5 mm -> D85
+
+R_MAIN = 110.0                   # mm, radio del circulo principal (D220)
 
 def circle(x, y, r, layer):
     return f"0\nCIRCLE\n8\n{layer}\n10\n{x:.4f}\n20\n{y:.4f}\n30\n0.0\n40\n{r:.4f}\n"
