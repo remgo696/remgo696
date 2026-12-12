@@ -72,7 +72,7 @@ const imgSize = (f) => { const m = require("child_process").execSync(`python3 -c
   const curso = [[fa.FaRulerCombined, "Seleccionar sensores", "Comparar rango, exactitud, precisión y sensibilidad de distintos fabricantes"],
                  [fa.FaWaveSquare, "Acondicionar señales", "Escalar y llevar la señal del sensor a un valor que el controlador entienda"],
                  [fa.FaCogs, "Integrar actuadores", "Elegir motores, servos y preactuadores y comprobar que el par alcanza"],
-                 [fa.FaMicrochip, "Programar el PLC", "Resolver el automatismo en diagrama de escalera y probarlo en TIA Portal"]];
+                 [fa.FaMicrochip, "Programar el PLC", "Resolver el automatismo en diagrama de escalera con TIA Portal"]];
   for (let i = 0; i < 4; i++) {
     const x = 0.5 + (i % 2) * 4.6, y = 1.2 + Math.floor(i / 2) * 1.35;
     card(s, x, y, 4.4, 1.2, "tarjeta curso " + (i + 1));
@@ -83,7 +83,7 @@ const imgSize = (f) => { const m = require("child_process").execSync(`python3 -c
   s.addText([{ text: "Competencia ABET-6: ", options: { bold: true, color: C.accent1 } },
              { text: "desarrollar y realizar experimentos, implementando un sistema innovador en un proceso automatizado con sensores, actuadores y PLC.", options: { color: C.text1 } }],
     { x: 0.5, y: 4.0, w: 9, h: 0.6, fontSize: 13, margin: 0, isTextBox: true });
-  s.addNotes("Expone: Oscar\n\nEl curso tiene cuatro objetivos que guiaron todo el proyecto. Primero, seleccionar sensores comparando rango, exactitud, precisión y sensibilidad. Segundo, acondicionar la señal para que el controlador la entienda. Tercero, integrar los actuadores y comprobar que tienen el par suficiente. Y cuarto, programar el PLC en diagrama de escalera. Todo esto se evalúa con la competencia ABET 6: desarrollar experimentos implementando un sistema innovador en un proceso automatizado.");
+  s.addNotes("Expone: Oscar\n\nEl curso tiene cuatro objetivos que guiaron todo el proyecto. Primero, seleccionar sensores comparando rango, exactitud, precisión y sensibilidad. Segundo, acondicionar la señal para que el controlador la entienda. Tercero, integrar los actuadores y comprobar que tienen el par suficiente. Y cuarto, programar el PLC en diagrama de escalera con TIA Portal. Todo esto se evalúa con la competencia ABET 6: desarrollar experimentos implementando un sistema innovador en un proceso automatizado.");
 
   s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: "1. Objetivos" });
   T(s, "Objetivo del proyecto");
@@ -92,13 +92,13 @@ const imgSize = (f) => { const m = require("child_process").execSync(`python3 -c
     { x: 0.8, y: 1.2, w: 8.4, h: 1.05, fontSize: 15, italic: true, color: C.background1, margin: 0, valign: "middle", isTextBox: true });
   const esp = ["Definir las variables a medir: presencia del frasco y peso", "Seleccionar sensores y acondicionadores de señal",
                "Seleccionar actuadores y preactuadores", "Diseñar la lógica del PLC con sus enclavamientos",
-               "Elaborar planos, diagramas y cronograma", "Construir el prototipo y verificar su funcionamiento"];
+               "Elaborar planos, diagramas y cronograma", "Construir el prototipo de la planta"];
   for (let i = 0; i < 6; i++) {
     const x = 0.5 + (i % 2) * 4.6, y = 2.6 + Math.floor(i / 2) * 0.68;
     num(s, x, y, i + 1);
     s.addText(esp[i], { x: x + 0.5, y: y - 0.04, w: 3.9, h: 0.42, fontSize: 13, color: C.text1, margin: 0, valign: "middle", isTextBox: true });
   }
-  s.addNotes("Expone: Oscar\n\nEl objetivo general del proyecto fue diseñar e implementar una planta piloto autónoma que llene frascos de frejol por peso, les ponga la tapa y la selle, integrando sensores, actuadores y un PLC. Para lograrlo nos planteamos seis objetivos específicos: definir las variables a medir, seleccionar los sensores, seleccionar los actuadores, diseñar la lógica del PLC, elaborar los planos y construir el prototipo para verificarlo. Ahora Joseph les explicará cómo es la planta y hasta dónde llegamos.");
+  s.addNotes("Expone: Oscar\n\nEl objetivo general del proyecto fue diseñar e implementar una planta piloto autónoma que llene frascos de frejol por peso, les ponga la tapa y la selle, integrando sensores, actuadores y un PLC. Para lograrlo nos planteamos seis objetivos específicos: definir las variables a medir, seleccionar los sensores, seleccionar los actuadores, diseñar la lógica del PLC, elaborar los planos y construir el prototipo. Ahora Joseph les explicará cómo es la planta y hasta dónde llegamos.");
 
   // ============ SECCIÓN 2 — Joseph
   pres.addSection({ title: "2. Planta y alcance" });
@@ -121,14 +121,14 @@ const imgSize = (f) => { const m = require("child_process").execSync(`python3 -c
   s.addText("Logrado", { x: 5.4, y: 1.1, w: 4.1, h: 0.35, fontSize: 15, bold: true, color: C.accent3, margin: 0, isTextBox: true });
   s.addText([{ text: "Mecánica en MDF cortada con láser: tolva, soportes, compuertas y caja de tapas", options: { bullet: true, breakLine: true } },
              { text: "Faja de 1 m con motorreductor y tablero con regletas cableadas", options: { bullet: true, breakLine: true } },
-             { text: "Programa ladder de 7 networks probado en TIA Portal", options: { bullet: true } }],
+             { text: "Programa ladder de 7 networks desarrollado en TIA Portal", options: { bullet: true } }],
     { x: 5.4, y: 1.45, w: 4.1, h: 1.45, fontSize: 13, color: C.text1, margin: 0, valign: "top", paraSpaceAfter: 4, isTextBox: true });
   s.addText("Por mejorar", { x: 5.4, y: 2.95, w: 4.1, h: 0.35, fontSize: 15, bold: true, color: C.accent4, margin: 0, isTextBox: true });
   s.addText([{ text: "Atiende un frasco a la vez, no las cinco zonas en paralelo", options: { bullet: true, breakLine: true } },
              { text: "Llena a 250 g brutos (incluye el frasco)", options: { bullet: true, breakLine: true } },
              { text: "Los servos dependen de un microcontrolador", options: { bullet: true } }],
     { x: 5.4, y: 3.3, w: 4.1, h: 1.3, fontSize: 13, color: C.text1, margin: 0, valign: "top", paraSpaceAfter: 4, isTextBox: true });
-  s.addNotes("Expone: Joseph\n\nEste es el alcance que tuvo el proyecto. Logramos construir toda la parte mecánica en MDF cortado con láser: la tolva, los soportes, las compuertas y la caja de tapas. Montamos la faja de un metro con su motorreductor y cableamos el tablero con sus regletas, como se ve en las fotos. Y el programa ladder de siete networks quedó probado en TIA Portal. Lo que queda por mejorar: el programa atiende un frasco a la vez, llena a 250 gramos contando el peso del frasco y los servos se manejan desde un microcontrolador, porque las salidas del PLC son de relé.");
+  s.addNotes("Expone: Joseph\n\nEste es el alcance que tuvo el proyecto. Logramos construir toda la parte mecánica en MDF cortado con láser: la tolva, los soportes, las compuertas y la caja de tapas. Montamos la faja de un metro con su motorreductor y cableamos el tablero con sus regletas, como se ve en las fotos. Y desarrollamos el programa ladder de siete networks en TIA Portal. Lo que queda por mejorar: el programa atiende un frasco a la vez, llena a 250 gramos contando el peso del frasco y los servos se manejan desde un microcontrolador, porque las salidas del PLC son de relé.");
 
   s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: "2. Planta y alcance" });
   T(s, "Entradas y salidas del PLC S7-1200");
@@ -182,25 +182,21 @@ const imgSize = (f) => { const m = require("child_process").execSync(`python3 -c
   // ============ SECCIÓN 4 — Andriy
   pres.addSection({ title: "4. Resultados y conclusiones" });
   s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: "4. Resultados y conclusiones" });
-  T(s, "Resultados del diseño y de las pruebas");
-  const big = [["332 g/s", "caudal de la tolva"], ["± 5.8 g", "error de dosificación (norma OIML: ± 15 g)"], ["9.9 s", "ciclo por frasco"], ["6.1", "frascos por minuto"]];
+  T(s, "Resultados del diseño");
+  const big = [["332 g/s", "caudal de grano por la ventana de la tolva"], ["± 5.8 g", "error de dosificación frente a ± 15 g de la norma OIML"], ["9.9 s", "tiempo de ciclo por frasco"], ["6.1", "frascos por minuto"]];
   big.forEach((b, i) => {
-    const x = 0.5 + i * 2.3;
-    card(s, x, 1.15, 2.1, 1.65, "resultado " + (i + 1));
-    s.addText(b[0], { x: x + 0.1, y: 1.25, w: 1.9, h: 0.75, fontSize: 30, bold: true, color: C.accent1, fontFace: "Cambria", align: "center", margin: 0, isTextBox: true });
-    s.addText(b[1], { x: x + 0.15, y: 2.0, w: 1.8, h: 0.7, fontSize: 12, color: C.text2, align: "center", margin: 0, valign: "top", isTextBox: true });
+    const x = 0.5 + (i % 2) * 4.6, y = 1.15 + Math.floor(i / 2) * 1.6;
+    card(s, x, y, 4.4, 1.4, "resultado " + (i + 1));
+    s.addText(b[0], { x: x + 0.2, y: y + 0.2, w: 1.9, h: 1.0, fontSize: 32, bold: true, color: C.accent1, fontFace: "Cambria", margin: 0, valign: "middle", isTextBox: true });
+    s.addText(b[1], { x: x + 2.2, y: y + 0.2, w: 2.0, h: 1.0, fontSize: 14, color: C.text2, margin: 0, valign: "middle", isTextBox: true });
   });
-  const rows2 = [[hdr("Prueba en TIA Portal"), hdr("Lectura cruda"), hdr("Peso calculado"), hdr("Resultado")],
-    ["Frasco vacío (tara)", "830", "150.1 g", "Peso neto = 0 g"],
-    ["Frasco con frejol", "1660", "300.2 g", "La tolva se cierra (≥ 250 g)"]];
-  s.addTable(rows2, { x: 0.5, y: 3.15, w: 9, colW: [2.4, 1.7, 1.9, 3.0], fontSize: 12, color: THEME.colors.dk1, border: { type: "solid", pt: 0.5, color: "D9DCE1" }, rowH: 0.42, valign: "middle" });
-  s.addText("La escala es lineal: al duplicar la lectura cruda se duplica el peso (5000 / 27648 ≈ 0.18 g por unidad).",
-    { x: 0.5, y: 4.55, w: 9, h: 0.4, fontSize: 12, italic: true, color: C.text2, margin: 0, isTextBox: true });
-  s.addNotes("Expone: Andriy\n\nGracias, David. Estos son los resultados. Con la ventana de la tolva calculamos un caudal de 332 gramos por segundo y un error de dosificación de más o menos 5.8 gramos, muy por debajo de los 15 gramos que permite la norma OIML para 500 gramos. El ciclo es de 9.9 segundos por frasco, es decir, unos seis frascos por minuto. En las pruebas en TIA Portal, una lectura de 830 dio 150.1 gramos, que es la tara del frasco, y una lectura de 1660 dio 300.2 gramos y la tolva se cerró. Al duplicar la lectura se duplica el peso, así que la escala es lineal.");
+  s.addText("Valores calculados con las medidas de los planos y los datos de catálogo (informe, numeral 2.4.4).",
+    { x: 0.5, y: 4.4, w: 9, h: 0.4, fontSize: 12, italic: true, color: C.text2, margin: 0, isTextBox: true });
+  s.addNotes("Expone: Andriy\n\nGracias, David. Estos son los resultados del diseño, calculados con las medidas de los planos y los datos de catálogo. La ventana de la tolva entrega un caudal de 332 gramos por segundo, y con eso el error de dosificación es de más o menos 5.8 gramos, muy por debajo de los 15 gramos que permite la norma OIML para 500 gramos. El ciclo completo es de 9.9 segundos por frasco, es decir, unos seis frascos por minuto.");
 
   s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: "4. Resultados y conclusiones" });
   T(s, "Conclusiones");
-  const concl = [[fa.FaBalanceScale, "Medición confiable", "NORM_X y SCALE_X llevaron la celda de carga a gramos sin errores de cálculo, y la tara permite obtener el peso neto."],
+  const concl = [[fa.FaBalanceScale, "Medición del peso", "NORM_X y SCALE_X llevan la lectura de la celda de carga a gramos, y la tara permite obtener el peso neto."],
                  [fa.FaProjectDiagram, "Lógica por zonas", "Habilitar las networks con con_pri, y no con el motor, permitió pesar y llenar con la banda detenida."],
                  [fa.FaTools, "Prototipo construido", "La mecánica en MDF, la faja y el tablero cableado cumplen el diseño de cinco zonas."],
                  [fa.FaLightbulb, "Aprendizaje", "Las salidas de relé no generan PWM: los servos necesitan un microcontrolador o salidas de transistor."]];
@@ -211,7 +207,7 @@ const imgSize = (f) => { const m = require("child_process").execSync(`python3 -c
     s.addText(concl[i][1], { x: x + 1.0, y: y + 0.2, w: 3.25, h: 0.4, fontSize: 15, bold: true, color: C.text1, margin: 0, isTextBox: true });
     s.addText(concl[i][2], { x: x + 1.0, y: y + 0.6, w: 3.25, h: 1.0, fontSize: 12, color: C.text2, margin: 0, valign: "top", isTextBox: true });
   }
-  s.addNotes("Expone: Andriy\n\nPara concluir. Primero, la medición de peso es confiable: con NORM_X y SCALE_X la celda de carga se lleva a gramos y con la tara se obtiene el peso neto. Segundo, habilitar las networks con la marca con_pri, y no con el motor, fue clave para pesar y llenar con la banda detenida. Tercero, construimos el prototipo con la mecánica en MDF, la faja y el tablero cableado. Y cuarto, aprendimos que las salidas de relé del PLC no generan PWM, por eso los servos necesitan un microcontrolador.");
+  s.addNotes("Expone: Andriy\n\nPara concluir. Primero, la medición de peso: con NORM_X y SCALE_X la lectura de la celda de carga se lleva a gramos y con la tara se obtiene el peso neto. Segundo, habilitar las networks con la marca con_pri, y no con el motor, fue clave para pesar y llenar con la banda detenida. Tercero, construimos el prototipo con la mecánica en MDF, la faja y el tablero cableado. Y cuarto, aprendimos que las salidas de relé del PLC no generan PWM, por eso los servos necesitan un microcontrolador.");
 
   s = pres.addSlide({ masterName: "OSCURO", sectionTitle: "4. Resultados y conclusiones" });
   T(s, "Próximos pasos");
